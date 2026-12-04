@@ -20,7 +20,7 @@
 | internal/auth | pass | 30 | 0 | 98.31% |
 | internal/config | pass | 97 | 0 | 98.14% |
 | internal/destination | pass | 7 | 0 | 89.13% |
-| internal/handlers | pass | 193 | 0 | 94.77% |
+| internal/handlers | pass | 193 | 0 | 94.80% |
 | internal/idempotency | pass | 21 | 0 | 97.14% |
 | internal/metrics | pass | 10 | 0 | 95.83% |
 | internal/ratelimit | pass | 23 | 0 | 96.39% |
