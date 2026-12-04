@@ -234,6 +234,8 @@ jobs:
           push: false
           load: true
           tags: herald:test
+          # Refresh Alpine packages before the vulnerability scan.
+          no-cache-filters: runtime
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
           cache-from: type=gha

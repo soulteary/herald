@@ -49,7 +49,7 @@ RUN if [ "$USE_UPX" = "1" ]; then \
 # Runtime stage: distroless-style minimal Alpine. No curl/shell tools are added;
 # the container runs as a fixed non-root UID/GID and the healthcheck is defined
 # in docker-compose (or orchestrator) against the app's own /livez endpoint.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
 
 # Create a dedicated non-root user with a fixed, well-known UID/GID so file
 # ownership and PodSecurity policies are predictable across environments.

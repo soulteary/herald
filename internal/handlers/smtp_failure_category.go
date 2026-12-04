@@ -52,30 +52,11 @@ func smtpFailureCategory(result *provider.SendResult, err error) (string, int) {
 		return smtpFailureOther, 0
 	}
 
-	var netErr net.Error
-	if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &netErr) && netErr.Timeout()) {
-		return smtpFailureTimeout, 0
+	if category := classifySMTPConnectionFailure(err); category != "" {
+		return category, 0
 	}
-	if errors.Is(err, context.Canceled) {
-		return smtpFailureCanceled, 0
-	}
-	var dnsErr *net.DNSError
-	if errors.As(err, &dnsErr) {
-		return smtpFailureDNS, 0
-	}
-	if isTLSFailure(err) {
-		return smtpFailureTLS, 0
-	}
-	var reply *textproto.Error
-	if errors.As(err, &reply) {
-		switch reply.Code {
-		case 454, 530, 534, 535, 538:
-			return smtpFailureAuth, reply.Code
-		}
-		if reply.Code >= 100 && reply.Code <= 599 {
-			return smtpFailureRejected, reply.Code
-		}
-		return smtpFailureRejected, 0
+	if category, code, ok := classifySMTPReply(err); ok {
+		return category, code
 	}
 	var opErr *net.OpError
 	if errors.As(err, &opErr) {
@@ -97,6 +78,39 @@ func smtpFailureCategory(result *provider.SendResult, err error) (string, int) {
 		}
 	}
 	return smtpFailureOther, 0
+}
+
+func classifySMTPConnectionFailure(err error) string {
+	var netErr net.Error
+	if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &netErr) && netErr.Timeout()) {
+		return smtpFailureTimeout
+	}
+	if errors.Is(err, context.Canceled) {
+		return smtpFailureCanceled
+	}
+	var dnsErr *net.DNSError
+	if errors.As(err, &dnsErr) {
+		return smtpFailureDNS
+	}
+	if isTLSFailure(err) {
+		return smtpFailureTLS
+	}
+	return ""
+}
+
+func classifySMTPReply(err error) (category string, code int, ok bool) {
+	var reply *textproto.Error
+	if !errors.As(err, &reply) {
+		return "", 0, false
+	}
+	switch reply.Code {
+	case 454, 530, 534, 535, 538:
+		return smtpFailureAuth, reply.Code, true
+	}
+	if reply.Code >= 100 && reply.Code <= 599 {
+		return smtpFailureRejected, reply.Code, true
+	}
+	return smtpFailureRejected, 0, true
 }
 
 func isTLSFailure(err error) bool {
