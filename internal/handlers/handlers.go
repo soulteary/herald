@@ -144,38 +144,10 @@ func NewHandlersWithError(redisClient *redis.Client, log *logger.Logger) (*Handl
 		log.Warn().Str("check", "templates").Str("template_dir", config.TemplateDir).Msg("template not loaded: " + problem)
 	}
 
-	// Initialize provider registry (using provider-kit)
-	registry := provider.NewRegistry()
-
-	if err := registerEmailProvider(registry, log); err != nil {
+	registry, err := newProviderRegistry(log)
+	if err != nil {
 		return nil, err
 	}
-
-	// Register HTTP SMS provider if configured (using HTTP API for SMS delivery)
-	if config.SMSProvider != "" {
-		httpProvider, err := provider.NewHTTPProvider(hardenedHTTPConfig(config.SMSAPIBaseURL, config.SMSAPIKey, provider.ChannelSMS, config.SMSProvider))
-		if err != nil {
-			return nil, fmt.Errorf("SMS provider config invalid: %w", err)
-		}
-		if err := registry.Register(httpProvider); err != nil {
-			return nil, fmt.Errorf("failed to register SMS provider: %w", err)
-		}
-		log.Info().Str("provider", config.SMSProvider).Msg("HTTP SMS provider registered")
-	}
-
-	// Register DingTalk channel via herald-dingtalk HTTP service (no DingTalk credentials in Herald)
-	if config.HeraldDingtalkAPIURL != "" {
-		httpProvider, err := provider.NewHTTPProvider(hardenedHTTPConfig(config.HeraldDingtalkAPIURL, config.HeraldDingtalkAPIKey, provider.ChannelDingTalk, "dingtalk"))
-		if err != nil {
-			return nil, fmt.Errorf("herald-dingtalk provider config invalid: %w", err)
-		}
-		if err := registry.Register(httpProvider); err != nil {
-			return nil, fmt.Errorf("failed to register herald-dingtalk provider: %w", err)
-		}
-		log.Info().Msg("DingTalk HTTP provider registered (herald-dingtalk)")
-	}
-
-	logProviderCoverage(registry, log)
 
 	// Create test code cache for test mode
 	testCodeCache := rediskitcache.NewCache(redisClient, "otp:test:code:")
@@ -225,6 +197,43 @@ func NewHandlersWithError(redisClient *redis.Client, log *logger.Logger) (*Handl
 		failedAttempts:   newFailedAttemptGuard(redisClient, digester, challengeMgr, log),
 		log:              log,
 	}, nil
+}
+
+func newProviderRegistry(log *logger.Logger) (*provider.Registry, error) {
+	// Initialize provider registry (using provider-kit)
+	registry := provider.NewRegistry()
+
+	if err := registerEmailProvider(registry, log); err != nil {
+		return nil, err
+	}
+
+	// Register HTTP SMS provider if configured (using HTTP API for SMS delivery)
+	if config.SMSProvider != "" {
+		httpProvider, err := provider.NewHTTPProvider(hardenedHTTPConfig(config.SMSAPIBaseURL, config.SMSAPIKey, provider.ChannelSMS, config.SMSProvider))
+		if err != nil {
+			return nil, fmt.Errorf("SMS provider config invalid: %w", err)
+		}
+		if err := registry.Register(httpProvider); err != nil {
+			return nil, fmt.Errorf("failed to register SMS provider: %w", err)
+		}
+		log.Info().Str("provider", config.SMSProvider).Msg("HTTP SMS provider registered")
+	}
+
+	// Register DingTalk channel via herald-dingtalk HTTP service (no DingTalk credentials in Herald)
+	if config.HeraldDingtalkAPIURL != "" {
+		httpProvider, err := provider.NewHTTPProvider(hardenedHTTPConfig(config.HeraldDingtalkAPIURL, config.HeraldDingtalkAPIKey, provider.ChannelDingTalk, "dingtalk"))
+		if err != nil {
+			return nil, fmt.Errorf("herald-dingtalk provider config invalid: %w", err)
+		}
+		if err := registry.Register(httpProvider); err != nil {
+			return nil, fmt.Errorf("failed to register herald-dingtalk provider: %w", err)
+		}
+		log.Info().Msg("DingTalk HTTP provider registered (herald-dingtalk)")
+	}
+
+	logProviderCoverage(registry, log)
+
+	return registry, nil
 }
 
 // CreateChallengeRequest represents the request to create a challenge
