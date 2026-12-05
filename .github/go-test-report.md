@@ -4,11 +4,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 574 |
-| Passed | 570 |
+| Total | 575 |
+| Passed | 571 |
 | Failed | 0 |
 | Skipped | 4 |
-| Coverage | 95.73% |
+| Coverage | 95.76% |
 | Threshold | 95.00% |
 
 ### Packages
@@ -19,7 +19,7 @@
 | internal/auditlog | pass | 40 | 0 | 97.00% |
 | internal/auth | pass | 30 | 0 | 98.31% |
 | internal/config | pass | 97 | 0 | 98.14% |
-| internal/destination | pass | 7 | 0 | 89.13% |
+| internal/destination | pass | 8 | 0 | 91.30% |
 | internal/handlers | pass | 193 | 0 | 94.82% |
 | internal/idempotency | pass | 21 | 0 | 97.14% |
 | internal/metrics | pass | 10 | 0 | 95.83% |

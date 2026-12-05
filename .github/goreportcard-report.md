@@ -22,39 +22,39 @@
 
 ### gocyclo
 
-- `pkg/herald/challenge_metadata.go`
-  - Line 22: cyclomatic complexity 16 for function challengeRetryMetadata
-- `internal/handlers/global_state_test.go`
-  - Line 228: cyclomatic complexity 16 for function TestConfigSettingsListIsComplete
-- `internal/config/strict.go`
-  - Line 113: cyclomatic complexity 16 for function strictDeliveryProblems
-  - Line 80: cyclomatic complexity 16 for function strictHTTPProblems
-- `internal/auditlog/journal.go`
-  - Line 317: cyclomatic complexity 23 for function (*journalStorage).run
+- `internal/auditlog/group_commit_test.go`
+  - Line 126: cyclomatic complexity 21 for function TestJournalConcurrentWritesAreDurableBeforeTheyReturn
 - `pkg/herald/credential_selection_test.go`
   - Line 14: cyclomatic complexity 20 for function TestSDKSelectsOneCredentialScheme
-- `internal/handlers/totp_rate_limit_response_test.go`
-  - Line 14: cyclomatic complexity 17 for function TestTOTPConfirmPreservesBoundedUpstreamRateLimit
-- `pkg/herald/challenge_metadata_test.go`
-  - Line 56: cyclomatic complexity 16 for function TestCreateChallengeMetadataPreservesErrorsAndDoesNotRetry
-- `internal/handlers/work_im_pilot_test.go`
-  - Line 138: cyclomatic complexity 29 for function TestWorkIMPilotHTTPProviderBindingAndVerify
+- `pkg/herald/challenge_metadata.go`
+  - Line 22: cyclomatic complexity 16 for function challengeRetryMetadata
 - `internal/auth/middleware.go`
   - Line 144: cyclomatic complexity 21 for function verifyHMACV2
+- `internal/config/config.go`
+  - Line 287: cyclomatic complexity 18 for function Initialize
+- `internal/router/router.go`
+  - Line 186: cyclomatic complexity 17 for function NewRouterWithClientAndHandlersE
+- `internal/handlers/totp_rate_limit_response_test.go`
+  - Line 14: cyclomatic complexity 17 for function TestTOTPConfirmPreservesBoundedUpstreamRateLimit
+- `internal/auditlog/journal.go`
+  - Line 317: cyclomatic complexity 23 for function (*journalStorage).run
 - `version_cli_test.go`
   - Line 36: cyclomatic complexity 18 for function TestVersionCLIActualMain
 - `internal/handlers/totp_security_test.go`
   - Line 121: cyclomatic complexity 17 for function TestTOTPSecurityPreservesSuccessfulWireContract
-- `internal/serviceauth/policy.go`
-  - Line 27: cyclomatic complexity 16 for function ParseServicePolicies
-- `internal/auditlog/group_commit_test.go`
-  - Line 126: cyclomatic complexity 21 for function TestJournalConcurrentWritesAreDurableBeforeTheyReturn
-- `internal/config/config.go`
-  - Line 287: cyclomatic complexity 18 for function Initialize
+- `pkg/herald/challenge_metadata_test.go`
+  - Line 56: cyclomatic complexity 16 for function TestCreateChallengeMetadataPreservesErrorsAndDoesNotRetry
+- `internal/handlers/global_state_test.go`
+  - Line 228: cyclomatic complexity 16 for function TestConfigSettingsListIsComplete
+- `internal/handlers/work_im_pilot_test.go`
+  - Line 138: cyclomatic complexity 29 for function TestWorkIMPilotHTTPProviderBindingAndVerify
 - `internal/auditlog/quarantine_test.go`
   - Line 21: cyclomatic complexity 18 for function TestJournalQuarantinesUndecodableEntry
-- `internal/router/router.go`
-  - Line 186: cyclomatic complexity 17 for function NewRouterWithClientAndHandlersE
+- `internal/serviceauth/policy.go`
+  - Line 27: cyclomatic complexity 16 for function ParseServicePolicies
+- `internal/config/strict.go`
+  - Line 113: cyclomatic complexity 16 for function strictDeliveryProblems
+  - Line 80: cyclomatic complexity 16 for function strictHTTPProblems
 
 ---
 
