@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-05
+
+Herald now uses the updated challenge, audit, HTTP, and telemetry modules, and the new Herald TOTP client. [Dependency changes](docs/releases/v1.9.2.md)
+
 ## [1.9.1] - 2026-11-26
 
 ### Dependencies
