@@ -1,6 +1,9 @@
 package destination
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestNormalizeDingTalkPreservesOpaqueIdentity(t *testing.T) {
 	for _, channel := range []string{ChannelDingTalk, "DINGTALK"} {
@@ -43,6 +46,17 @@ func TestValidate_Email(t *testing.T) {
 		if got != c.want {
 			t.Errorf("Validate(email,%q) = %q, want %q", c.in, got, c.want)
 		}
+	}
+}
+
+func TestValidateEmailLengthLimit(t *testing.T) {
+	address := strings.Repeat("a", 64) + "@" + strings.Repeat("b", 63) + "." +
+		strings.Repeat("c", 63) + "." + strings.Repeat("d", 61)
+	if got, err := Validate(ChannelEmail, address); err != nil || got != address {
+		t.Fatalf("254-byte email: got %q, err %v", got, err)
+	}
+	if got, err := Validate(ChannelEmail, address+"d"); err != ErrInvalidDestination || got != "" {
+		t.Fatalf("255-byte email: got %q, err %v", got, err)
 	}
 }
 
