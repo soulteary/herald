@@ -17,7 +17,7 @@ Herald v1.9.0 adds `HERALD_CODE_HASH_KEY_PREVIOUS`, a list of keys under which s
 Herald is a production-ready, standalone OTP and verification code service that sends verification codes via email and SMS. It features built-in rate limiting, security controls, and audit logging. Herald is designed to work independently and can be integrated with other services as needed.
 
 The HTTP server uses Fiber v3. Dependency versions and the Go toolchain are pinned
-in `go.mod` (Go 1.27.4 or later). Builds and validation run on Linux; use Linux
+in `go.mod` (Go 1.27.5 or later). Builds and validation run on Linux; use Linux
 containers on macOS, Windows and other hosts.
 
 ## Architecture
