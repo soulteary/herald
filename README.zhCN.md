@@ -16,7 +16,7 @@ Herald v1.9.0 新增 `HERALD_CODE_HASH_KEY_PREVIOUS`：列出的密钥只用于�
 
 Herald 是一个生产就绪的独立 OTP 和验证码服务，可通过电子邮件和 SMS 发送验证码。它具有内置的速率限制、安全控制和审计日志记录功能。Herald 设计为可独立工作，也可以根据需要与其他服务集成。
 
-HTTP 服务使用 Fiber v3；依赖及 Go 工具链以 `go.mod` 为准（Go 1.27.4 或以上）。
+HTTP 服务使用 Fiber v3；依赖及 Go 工具链以 `go.mod` 为准（Go 1.27.5 或以上）。
 构建与验证使用 Linux，macOS、Windows 等宿主环境建议运行 Linux 容器。
 
 ## 核心特性
